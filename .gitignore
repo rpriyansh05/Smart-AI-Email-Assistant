@@ -1,0 +1,79 @@
+# Environment files and local secrets
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!**/.env.example
+.envrc
+.secrets/
+*.secret
+*.tfstate
+*.tfstate.*
+
+# Credentials, certificates, and key material
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.der
+*.cer
+*.crt
+credentials*.json
+service-account*.json
+*credentials*.json
+*service-account*.json
+*service_account*.json
+
+# Logs, JVM crash reports, dumps, and profiler output
+*.log
+*.log.*
+hs_err_pid*
+replay_pid*
+*.hprof
+*.jfr
+*.dmp
+core
+core.*
+
+# Node/Vite outputs
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/coverage/
+**/.vercel/
+**/.vite/
+**/.cache/
+.npm/
+
+# Java/Maven/Gradle outputs
+**/target/
+**/build/
+**/.gradle/
+**/out/
+*.class
+*.jar
+
+# Archives and local backups
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+
+# Local/editor-only files
+/.vscode/
+/.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Unrelated scratch project and superseded frontend duplicate
+/Interview/
+/email-writer-frontend/
