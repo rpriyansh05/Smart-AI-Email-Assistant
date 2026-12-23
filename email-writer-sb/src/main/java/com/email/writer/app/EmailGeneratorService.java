@@ -7,6 +7,7 @@ import io.netty.channel.ChannelOption;
 import io.netty.handler.timeout.ReadTimeoutException;
 import java.time.Duration;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.TimeoutException;
@@ -105,6 +106,52 @@ public class EmailGeneratorService {
             }
             log.warn("Gemini response could not be processed: {}", ex.getClass().getSimpleName());
             throw new GeminiApiException(502, "The Gemini API response was invalid.");
+        }
+    }
+
+    public Map<String, Object> processTask(String task, Map<String, String> inputs) {
+        if (task == null || task.isBlank() || inputs == null || inputs.isEmpty()) {
+            throw new GeminiApiException(400, "A task and its input fields are required.");
+        }
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new GeminiApiException(503, "AI service is not configured. Set GEMINI_API_KEY in the server environment.");
+        }
+        String inputJson;
+        try {
+            inputJson = objectMapper.writeValueAsString(inputs);
+        } catch (JsonProcessingException exception) {
+            throw new GeminiApiException(400, "The supplied task inputs are invalid.");
+        }
+        String prompt = "You are a careful email productivity assistant. Task: " + task + ".\n"
+                + "Use only facts present in the supplied input. Never invent names, dates, qualifications, actions, or company facts. "
+                + "For email writing, return a JSON object with string fields subject and body. For email analysis, return a JSON object with useful named fields, arrays for lists, and null or 'Not provided' for missing facts. "
+                + "Keep language natural, clear, and specific to the context. For safety analysis, assess potential warning signs only and state that sender authenticity is not verified.\n"
+                + "Input JSON:\n" + inputJson;
+        try {
+            Map<String, Object> requestBody = Map.of(
+                    "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
+                    "generationConfig", Map.of("maxOutputTokens", 1400, "responseMimeType", "application/json",
+                            "thinkingConfig", Map.of("thinkingLevel", "low")));
+            String response = webClient.post()
+                    .uri(uriBuilder -> uriBuilder.path("/v1beta/models/{model}:generateContent").build(model))
+                    .header("x-goog-api-key", apiKey).contentType(MediaType.APPLICATION_JSON)
+                    .bodyValue(requestBody).retrieve().bodyToMono(String.class)
+                    .timeout(Duration.ofSeconds(65)).block(Duration.ofSeconds(70));
+            JsonNode root = objectMapper.readTree(response);
+            String generated = root.path("candidates").path(0).path("content").path("parts").path(0).path("text").asText();
+            if (generated.isBlank()) throw new GeminiApiException(502, "Gemini returned no content. Please try again.");
+            JsonNode result = objectMapper.readTree(generated);
+            if (!result.isObject()) throw new GeminiApiException(502, "Gemini returned an invalid structured response.");
+            Map<String, Object> values = new LinkedHashMap<>();
+            result.fields().forEachRemaining(entry -> values.put(entry.getKey(), objectMapper.convertValue(entry.getValue(), Object.class)));
+            return values;
+        } catch (WebClientResponseException exception) {
+            throw mapGeminiStatus(exception.getStatusCode().value());
+        } catch (GeminiApiException exception) {
+            throw exception;
+        } catch (Exception exception) {
+            log.warn("Gemini task response could not be processed: {}", exception.getClass().getSimpleName());
+            throw new GeminiApiException(502, "The AI response could not be processed. Please try again.");
         }
     }
 
