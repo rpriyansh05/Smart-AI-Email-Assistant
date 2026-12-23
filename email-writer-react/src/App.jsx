@@ -3,6 +3,7 @@ import LandingPage from "./pages/LandingPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import InfoPage from "./pages/InfoPage.jsx";
 import "./App.css";
+import "./Redesign.css";
 
 function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);

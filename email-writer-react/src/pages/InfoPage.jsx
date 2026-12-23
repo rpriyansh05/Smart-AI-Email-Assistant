@@ -13,65 +13,43 @@ import RouteLink from "../components/RouteLink.jsx";
 
 function AboutPage({ navigate }) {
   return (
-    <>
+    <div className="public-page redesign-page about-page-wrapper">
       <PublicHeader navigate={navigate} activePage="about" />
-      <main className="info-page page-container">
-        <section className="info-hero">
-          <p className="eyebrow"><span className="eyebrow-dot" /> ABOUT THE PRODUCT</p>
-          <h1>Email writing, with a thoughtful starting point.</h1>
-          <p>
-            Smart AI Email Assistant helps you draft replies to incoming messages. Choose a tone,
-            review the generated text, and shape it into a message that feels right to send.
-          </p>
-          <RouteLink to="/app" navigate={navigate} className="button button-primary">
-            Try the email writer <ArrowForwardRounded />
-          </RouteLink>
-        </section>
-
-        <section className="info-content-grid">
-          <article className="info-content-card">
-            <span className="info-icon"><AutoAwesomeRounded /></span>
-            <p className="eyebrow">WHAT IT DOES</p>
-            <h2>A starting point for your reply.</h2>
-            <p>
-              Add the message you received, select a writing tone, and ask the assistant to create
-              a reply draft. Review the text, then copy and personalize it before using.
-            </p>
-          </article>
-          <article className="info-content-card">
-            <span className="info-icon info-icon-lilac"><MarkEmailReadRounded /></span>
-            <p className="eyebrow">WHY IT WAS BUILT</p>
-            <h2>Make the blank page easier.</h2>
-            <p>
-              The project is designed to make routine email composition less of a starting-from-
-              scratch task, while leaving the final wording and decision with the person writing.
-            </p>
-          </article>
-        </section>
-
-        <section className="info-capabilities">
-          <div>
-            <p className="eyebrow">CORE CAPABILITIES</p>
-            <h2>Simple tools for a clearer message.</h2>
-          </div>
-          <div className="capability-list">
-            <div><MarkEmailReadRounded /><span><strong>Reply generation</strong><small>Draft a response based on the message you provide.</small></span></div>
-            <div><TuneRounded /><span><strong>Tone selection</strong><small>Choose professional, casual, or friendly wording.</small></span></div>
-            <div><CodeRounded /><span><strong>Built with a focused stack</strong><small>React and Vite frontend, Spring Boot backend, Gemini API integration.</small></span></div>
-          </div>
-        </section>
-
-        <section className="contact-note" id="contact">
-          <span className="contact-icon"><EmailOutlined /></span>
-          <div>
-            <p className="eyebrow">CONTACT</p>
-            <h2>Get in touch</h2>
-            <p>No public contact address is configured for this project yet.</p>
-          </div>
-        </section>
+      <main className="about-page page-container">
+        <header className="about-heading">
+          <p className="about-eyebrow">PRODUCT INFORMATION</p>
+          <h1>About Smart AI Email Assistant</h1>
+          <p>A practical workspace for clearer professional communication, from first draft to final review.</p>
+        </header>
+        <div className="about-sections">
+          <section className="about-section about-product">
+            <span className="about-section-icon"><AutoAwesomeRounded /></span>
+            <div><h2>About the Product</h2><p>Smart AI Email Assistant helps you create and refine professional email drafts. Provide the context, review and edit the generated text, then copy it when it is ready. Messages are drafts and are never sent automatically.</p></div>
+          </section>
+          <section className="about-section about-capabilities">
+            <span className="about-section-icon"><MarkEmailReadRounded /></span>
+            <div><h2>What You Can Do</h2><div className="about-capability-grid">
+              <article><strong>AI Email Writer</strong><p>Draft replies to received email and choose a professional, casual, or friendly tone.</p></article>
+              <article><strong>Job Seeker Studio</strong><p>Write outreach, application, referral, reply, and follow-up emails; analyze recruiter messages and review potential warning signs.</p></article>
+              <article><strong>Recruiter Studio</strong><p>Prepare interview and assessment messages, candidate updates, offer communication, and onboarding notes.</p></article>
+            </div></div>
+          </section>
+          <section className="about-section about-technology">
+            <span className="about-section-icon"><CodeRounded /></span>
+            <div><h2>Technology Behind the Product</h2><p>React and Vite power the frontend. A Java and Spring Boot backend securely connects requests to the Google Gemini API.</p><div className="about-tech-tags"><span>React</span><span>Vite</span><span>Java</span><span>Spring Boot</span><span>Google Gemini</span></div></div>
+          </section>
+          <section className="about-section about-creator">
+            <span className="about-section-icon"><ShieldOutlined /></span>
+            <div><h2>About the Creator</h2><p>Smart AI Email Assistant is built by <strong>Priyanshu Raj</strong> to make professional communication easier, faster, and more accessible through AI.</p></div>
+          </section>
+          <section className="about-section about-contact" id="contact">
+            <span className="about-section-icon"><EmailOutlined /></span>
+            <div><h2>Contact Information</h2><p>For questions or feedback, contact Priyanshu Raj:</p><a href="mailto:rpriyanshu1205@gmail.com">rpriyanshu1205@gmail.com</a></div>
+          </section>
+        </div>
       </main>
       <PublicFooter navigate={navigate} />
-    </>
+    </div>
   );
 }
 

@@ -12,9 +12,6 @@ function PublicHeader({ navigate, activePage = "home" }) {
       <div className="public-header-inner page-container">
         <Brand navigate={navigate} />
         <nav className="public-nav" aria-label="Main navigation">
-          <RouteLink to="/" navigate={navigate} aria-current={activePage === "home" ? "page" : undefined}>
-            Home
-          </RouteLink>
           <RouteLink to="/#features" navigate={navigate}>Features</RouteLink>
           <RouteLink to="/#how-it-works" navigate={navigate}>How It Works</RouteLink>
           <RouteLink
@@ -24,10 +21,11 @@ function PublicHeader({ navigate, activePage = "home" }) {
           >
             About
           </RouteLink>
+          <RouteLink to="/#contact" navigate={navigate}>Contact</RouteLink>
         </nav>
         <div className="public-header-actions">
           <RouteLink to="/app" navigate={navigate} className="button button-primary header-cta">
-            Try It Free <ArrowForwardRounded />
+            Launch App <ArrowForwardRounded />
           </RouteLink>
           <button
             type="button"
@@ -42,12 +40,12 @@ function PublicHeader({ navigate, activePage = "home" }) {
       </div>
       {menuOpen && (
         <nav className="mobile-nav page-container" aria-label="Mobile navigation">
-          <RouteLink to="/" navigate={navigate} onClick={closeMenu}>Home</RouteLink>
           <RouteLink to="/#features" navigate={navigate} onClick={closeMenu}>Features</RouteLink>
           <RouteLink to="/#how-it-works" navigate={navigate} onClick={closeMenu}>How It Works</RouteLink>
           <RouteLink to="/about" navigate={navigate} onClick={closeMenu}>About</RouteLink>
+          <RouteLink to="/#contact" navigate={navigate} onClick={closeMenu}>Contact</RouteLink>
           <RouteLink to="/app" navigate={navigate} className="button button-primary" onClick={closeMenu}>
-            Try It Free <ArrowForwardRounded />
+            Launch App <ArrowForwardRounded />
           </RouteLink>
         </nav>
       )}

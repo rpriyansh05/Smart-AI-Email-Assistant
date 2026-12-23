@@ -1,0 +1,16 @@
+{
+  "name": "Smart AI Email Assistant",
+  "short_name": "Smart AI Email",
+  "description": "An AI-powered workspace for professional email and hiring communication.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "/assets/smart-ai-icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ]
+}

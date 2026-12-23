@@ -2,20 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowForwardRounded,
   AutoAwesomeRounded,
+  DashboardRounded,
+  Groups2Rounded,
   CheckRounded,
   ContentCopyRounded,
   DarkModeOutlined,
   DeleteOutlineRounded,
   EditNoteRounded,
-  HistoryRounded,
   LightModeOutlined,
   MailOutlineRounded,
+  WorkOutlineRounded,
   MenuRounded,
   CloseRounded,
-  SettingsOutlined,
 } from "@mui/icons-material";
 import Brand from "../components/Brand.jsx";
 import RouteLink from "../components/RouteLink.jsx";
+import ProductivityStudio from "./ProductivityStudio.jsx";
 
 async function getErrorMessage(response) {
   const body = await response.text();
@@ -69,8 +71,9 @@ function DashboardPage({ navigate }) {
   const [error, setError] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
   const [copyMessage, setCopyMessage] = useState("");
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [workspace, setWorkspace] = useState("overview");
   const abortControllerRef = useRef(null);
   const cancelRequestedRef = useRef(false);
 
@@ -238,6 +241,7 @@ function DashboardPage({ navigate }) {
           className="new-reply-button"
           onClick={() => {
             handleClear();
+            setWorkspace("email");
             closeMobileNav();
           }}
           disabled={loading}
@@ -246,30 +250,30 @@ function DashboardPage({ navigate }) {
         </button>
         <nav className="sidebar-nav" aria-label="Application navigation">
           <p className="sidebar-section-label">WORKSPACE</p>
+          <button type="button" className={`sidebar-nav-item${workspace === "overview" ? " sidebar-nav-active" : ""}`} onClick={() => { setWorkspace("overview"); closeMobileNav(); }}>
+            <DashboardRounded /> <span>Overview</span>
+          </button>
           <button
             type="button"
-            className="sidebar-nav-item sidebar-nav-active"
+            className={`sidebar-nav-item${workspace === "email" ? " sidebar-nav-active" : ""}`}
             onClick={() => {
+              setWorkspace("email");
               document.getElementById("composer")?.scrollIntoView({ behavior: "smooth" });
               closeMobileNav();
             }}
           >
             <MailOutlineRounded /> <span>AI Email Writer</span>
           </button>
-          <button type="button" className="sidebar-nav-item sidebar-nav-disabled" disabled title="Coming soon">
-            <EditNoteRounded /> <span>Rewrite</span><small>SOON</small>
+          <button type="button" className={`sidebar-nav-item${workspace === "seeker" ? " sidebar-nav-active" : ""}`} onClick={() => { setWorkspace("seeker"); closeMobileNav(); }}>
+            <EditNoteRounded /> <span>Job Seeker Studio</span>
           </button>
-          <button type="button" className="sidebar-nav-item sidebar-nav-disabled" disabled title="Coming soon">
-            <HistoryRounded /> <span>History</span><small>SOON</small>
-          </button>
-          <p className="sidebar-section-label sidebar-section-spaced">PREFERENCES</p>
-          <button type="button" className="sidebar-nav-item sidebar-nav-disabled" disabled title="Coming soon">
-            <SettingsOutlined /> <span>Settings</span><small>SOON</small>
+          <button type="button" className={`sidebar-nav-item${workspace === "recruiter" ? " sidebar-nav-active" : ""}`} onClick={() => { setWorkspace("recruiter"); closeMobileNav(); }}>
+            <Groups2Rounded /> <span>Recruiter Studio</span>
           </button>
         </nav>
         <div className="sidebar-bottom">
-          <span className="sidebar-bottom-icon"><AutoAwesomeRounded /></span>
-          <div><strong>Make it yours</strong><span>Review every draft before sending.</span></div>
+          <span className="sidebar-profile-avatar"><img src="/assets/smart-ai-icon.png" alt="" /></span>
+          <div className="sidebar-profile-copy"><strong>Smart AI Email Assistant</strong><span>Personal AI Workspace</span></div>
         </div>
       </aside>
 
@@ -285,7 +289,8 @@ function DashboardPage({ navigate }) {
             >
               <MenuRounded />
             </button>
-            <div className="app-breadcrumb"><span>Workspace</span><i>/</i><strong>New reply</strong></div>
+            <img className="app-header-logo" src="/assets/smart-ai-icon.png" alt="Smart AI Email Assistant" />
+            <div className="app-breadcrumb"><span>Workspace</span><i>/</i><strong>{workspace === "email" ? "AI Email Writer" : workspace === "seeker" ? "Job Seeker Studio" : workspace === "recruiter" ? "Recruiter Studio" : "Overview"}</strong></div>
           </div>
           <div className="app-topbar-actions">
             <RouteLink to="/about" navigate={navigate} className="topbar-text-link">About</RouteLink>
@@ -303,6 +308,15 @@ function DashboardPage({ navigate }) {
         </header>
 
         <main className="workspace-main">
+          {workspace === "overview" ? <div className="dashboard-overview">
+            <div className="overview-welcome"><p className="eyebrow">YOUR WORKSPACE</p><h1>Welcome to your writing space.</h1><p>Choose a workspace to start a draft, understand a recruiter message, or prepare a candidate update.</p></div>
+            <div className="overview-shortcuts">
+              <button type="button" onClick={() => setWorkspace("email")}><span className="overview-icon overview-icon-email"><MailOutlineRounded /></span><small>WRITE & REPLY</small><strong>AI Email Writer</strong><span>Draft a reply and choose its tone.</span><i>Open workspace <ArrowForwardRounded /></i></button>
+              <button type="button" onClick={() => setWorkspace("seeker")}><span className="overview-icon overview-icon-job"><WorkOutlineRounded /></span><small>PLAN YOUR SEARCH</small><strong>Job Seeker Studio</strong><span>Outreach, applications, and recruiter tools.</span><i>Explore tools <ArrowForwardRounded /></i></button>
+              <button type="button" onClick={() => setWorkspace("recruiter")}><span className="overview-icon overview-icon-recruiter"><Groups2Rounded /></span><small>SUPPORT CANDIDATES</small><strong>Recruiter Studio</strong><span>Invitations, updates, and joining messages.</span><i>Explore tools <ArrowForwardRounded /></i></button>
+            </div>
+            <section className="overview-empty"><span><AutoAwesomeRounded /></span><div><h2>Your recent tools will appear here</h2><p>This workspace doesn’t save activity history. Start with one of the tools above; your drafts stay in this session.</p></div></section>
+          </div> : workspace === "email" ? <>
           <div className="workspace-heading">
             <div>
               <p className="eyebrow">YOUR WRITING SPACE</p>
@@ -424,6 +438,7 @@ function DashboardPage({ navigate }) {
             </section>
           </div>
           <p className="workspace-disclaimer">Your email text is sent to the configured backend for generation. Avoid sharing highly sensitive information.</p>
+          </> : <ProductivityStudio workspace={workspace} onWorkspaceChange={setWorkspace} />}
         </main>
       </div>
     </div>
