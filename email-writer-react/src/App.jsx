@@ -4,9 +4,15 @@ import DashboardPage from "./pages/DashboardPage.jsx";
 import InfoPage from "./pages/InfoPage.jsx";
 import "./App.css";
 import "./Redesign.css";
+import "./PremiumTheme.css";
 
 function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? "dark" : "light";
+  }, [darkMode]);
 
   const navigate = useCallback((destination) => {
     const url = new URL(destination, window.location.href);
@@ -53,18 +59,18 @@ function App() {
   const route = pathname.replace(/\/+$/, "") || "/";
 
   if (route === "/app") {
-    return <DashboardPage navigate={navigate} />;
+    return <DashboardPage navigate={navigate} darkMode={darkMode} onThemeToggle={() => setDarkMode((enabled) => !enabled)} />;
   }
   if (route === "/about") {
-    return <InfoPage page="about" navigate={navigate} />;
+    return <InfoPage page="about" navigate={navigate} darkMode={darkMode} onThemeToggle={() => setDarkMode((enabled) => !enabled)} />;
   }
   if (route === "/privacy") {
-    return <InfoPage page="privacy" navigate={navigate} />;
+    return <InfoPage page="privacy" navigate={navigate} darkMode={darkMode} onThemeToggle={() => setDarkMode((enabled) => !enabled)} />;
   }
   if (route === "/") {
-    return <LandingPage navigate={navigate} />;
+    return <LandingPage navigate={navigate} darkMode={darkMode} onThemeToggle={() => setDarkMode((enabled) => !enabled)} />;
   }
-  return <InfoPage page="not-found" navigate={navigate} />;
+  return <InfoPage page="not-found" navigate={navigate} darkMode={darkMode} onThemeToggle={() => setDarkMode((enabled) => !enabled)} />;
 }
 
 export default App;

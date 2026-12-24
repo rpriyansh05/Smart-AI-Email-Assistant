@@ -26,9 +26,9 @@ function WorkspacePreview() {
   </div>;
 }
 
-function LandingPage({ navigate }) {
-  return <div className="public-page redesign-page">
-    <PublicHeader navigate={navigate}/>
+function LandingPage({ navigate, darkMode, onThemeToggle }) {
+  return <div className={`public-page redesign-page${darkMode ? " public-page-dark" : ""}`}>
+    <PublicHeader navigate={navigate} darkMode={darkMode} onThemeToggle={onThemeToggle}/>
     <main>
       <section className="redesign-hero page-container"><div className="redesign-hero-copy"><p className="redesign-kicker"><span/> YOUR EMAIL PRODUCTIVITY WORKSPACE</p><h1>Write smarter emails.<br/><span>Communicate better.</span><br/>Get more done.</h1><p className="redesign-lede">Your AI-powered email workspace for professional replies, job applications, and recruiter communication.</p><div className="redesign-hero-actions"><RouteLink to="/app" navigate={navigate} className="button redesign-primary">Get started <ArrowForwardRounded/></RouteLink><RouteLink to="/#features" navigate={navigate} className="button redesign-secondary">Explore features</RouteLink></div><div className="redesign-note"><CheckRounded/> AI drafts you can review, edit, and copy. You stay in control.</div></div><WorkspacePreview/></section>
       <section className="redesign-section" id="features"><div className="page-container"><div className="redesign-section-head"><p className="redesign-kicker">THREE PURPOSEFUL WORKSPACES</p><h2>One place for the messages that move work forward.</h2><p>Choose the workspace that fits the conversation you need to have.</p></div><div className="redesign-workspaces">{workspaces.map(({icon, eyebrow, title, description, tags}, index)=><article className={`redesign-workspace-card card-tone-${index}`} key={title}><span className="redesign-feature-icon">{createElement(icon)}</span><p className="redesign-card-eyebrow">{eyebrow}</p><h3>{title}</h3><p className="redesign-card-copy">{description}</p><div className="redesign-tags">{tags.map(tag=><span key={tag}>{tag}</span>)}</div><RouteLink to="/app" navigate={navigate} className="redesign-card-link">Open workspace <ArrowForwardRounded/></RouteLink></article>)}</div></div></section>

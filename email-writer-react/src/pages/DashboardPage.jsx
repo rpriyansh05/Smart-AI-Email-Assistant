@@ -63,7 +63,7 @@ function parseServerEvent(eventText, onText) {
   }
 }
 
-function DashboardPage({ navigate }) {
+function DashboardPage({ navigate, darkMode, onThemeToggle }) {
   const [emailContent, setEmailContent] = useState("");
   const [tone, setTone] = useState("");
   const [generatedReply, setGeneratedReply] = useState("");
@@ -71,7 +71,6 @@ function DashboardPage({ navigate }) {
   const [error, setError] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
   const [copyMessage, setCopyMessage] = useState("");
-  const [darkMode, setDarkMode] = useState(true);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [workspace, setWorkspace] = useState("overview");
   const abortControllerRef = useRef(null);
@@ -300,7 +299,7 @@ function DashboardPage({ navigate }) {
               type="button"
               className="icon-button theme-toggle"
               aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-              onClick={() => setDarkMode((enabled) => !enabled)}
+              onClick={onThemeToggle}
             >
               {darkMode ? <LightModeOutlined /> : <DarkModeOutlined />}
             </button>

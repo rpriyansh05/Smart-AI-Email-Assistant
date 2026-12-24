@@ -11,10 +11,10 @@ import PublicFooter from "../components/PublicFooter.jsx";
 import PublicHeader from "../components/PublicHeader.jsx";
 import RouteLink from "../components/RouteLink.jsx";
 
-function AboutPage({ navigate }) {
+function AboutPage({ navigate, darkMode, onThemeToggle }) {
   return (
-    <div className="public-page redesign-page about-page-wrapper">
-      <PublicHeader navigate={navigate} activePage="about" />
+    <div className={`public-page redesign-page about-page-wrapper${darkMode ? " public-page-dark" : ""}`}>
+      <PublicHeader navigate={navigate} activePage="about" darkMode={darkMode} onThemeToggle={onThemeToggle} />
       <main className="about-page page-container">
         <header className="about-heading">
           <p className="about-eyebrow">PRODUCT INFORMATION</p>
@@ -53,10 +53,10 @@ function AboutPage({ navigate }) {
   );
 }
 
-function PrivacyPage({ navigate }) {
+function PrivacyPage({ navigate, darkMode, onThemeToggle }) {
   return (
-    <>
-      <PublicHeader navigate={navigate} activePage="privacy" />
+    <div className={`public-page info-page-wrapper${darkMode ? " public-page-dark" : ""}`}>
+      <PublicHeader navigate={navigate} activePage="privacy" darkMode={darkMode} onThemeToggle={onThemeToggle} />
       <main className="info-page privacy-page page-container">
         <section className="info-hero">
           <p className="eyebrow"><span className="eyebrow-dot" /> PRIVACY INFORMATION</p>
@@ -119,14 +119,14 @@ function PrivacyPage({ navigate }) {
         </div>
       </main>
       <PublicFooter navigate={navigate} />
-    </>
+    </div>
   );
 }
 
-function NotFoundPage({ navigate }) {
+function NotFoundPage({ navigate, darkMode, onThemeToggle }) {
   return (
-    <>
-      <PublicHeader navigate={navigate} />
+    <div className={`public-page info-page-wrapper${darkMode ? " public-page-dark" : ""}`}>
+      <PublicHeader navigate={navigate} darkMode={darkMode} onThemeToggle={onThemeToggle} />
       <main className="not-found-page page-container">
         <span className="not-found-icon"><AutoAwesomeRounded /></span>
         <p className="eyebrow">PAGE NOT FOUND</p>
@@ -138,18 +138,18 @@ function NotFoundPage({ navigate }) {
         </div>
       </main>
       <PublicFooter navigate={navigate} />
-    </>
+    </div>
   );
 }
 
-function InfoPage({ page, navigate }) {
+function InfoPage({ page, navigate, darkMode, onThemeToggle }) {
   if (page === "about") {
-    return <AboutPage navigate={navigate} />;
+    return <AboutPage navigate={navigate} darkMode={darkMode} onThemeToggle={onThemeToggle} />;
   }
   if (page === "privacy") {
-    return <PrivacyPage navigate={navigate} />;
+    return <PrivacyPage navigate={navigate} darkMode={darkMode} onThemeToggle={onThemeToggle} />;
   }
-  return <NotFoundPage navigate={navigate} />;
+  return <NotFoundPage navigate={navigate} darkMode={darkMode} onThemeToggle={onThemeToggle} />;
 }
 
 export default InfoPage;
